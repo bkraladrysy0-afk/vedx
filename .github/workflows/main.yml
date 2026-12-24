@@ -28,6 +28,7 @@ jobs:
         with:
           cmdline-tools-version: 12266719
           accept-android-sdk-licenses: true
+          packages: platform-tools
 
       - name: Generate GeneratedHashes.kt
         shell: bash
@@ -66,7 +67,7 @@ jobs:
           $RAW_INPUT
           EOF
 
-          cat <<EOF> "$TARGET_DIR/GeneratedHashes.kt"
+          cat <<EOF > "$TARGET_DIR/GeneratedHashes.kt"
           package com.videx.app
 
           object GeneratedHashes {
