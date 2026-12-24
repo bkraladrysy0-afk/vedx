@@ -1,0 +1,6 @@
+{
+  "name": "فيدكس",
+  "description": "تطبيق فيدكس (Videx) لإنشاء ودمج الفيديوهات السينمائية المتصلة في الخلفية - تطوير بكر الإدريسي",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

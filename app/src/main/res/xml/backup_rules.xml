@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="videx_account_prefs.xml" />
+    <include domain="database" path="videx_projects.db" />
+    <include domain="database" path="videx_projects.db-shm" />
+    <include domain="database" path="videx_projects.db-wal" />
+</full-backup-content>

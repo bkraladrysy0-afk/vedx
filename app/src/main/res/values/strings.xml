@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">فيدكس</string>
+    <string name="app_brand_display">فيدكس | Videx</string>
+    <string name="developer_name">بكر الإدريسي</string>
+    <string name="developer_phone_display">717183824</string>
+    <string name="developer_phone_formats">717183824 • 967717183824 • +967717183824</string>
+    <string name="tier_free">مجاني</string>
+    <string name="tier_premium">بريميوم</string>
+    <string name="nav_create">الاستوديو</string>
+    <string name="nav_library">مشاريعي</string>
+    <string name="nav_settings">البريميوم</string>
+    <string name="phone_gate_title">أهلاً بك في فيدكس</string>
+    <string name="phone_gate_subtitle">أدخل رقم هاتفك لربط حسابك وحفظ حالة الاشتراك تلقائياً حتى بعد إعادة التثبيت</string>
+    <string name="phone_input_label">رقم الهاتف (يمني)</string>
+    <string name="phone_input_hint">7XXXXXXXX أو +9677XXXXXXXX</string>
+    <string name="phone_save_cta">الدخول إلى الاستوديو</string>
+    <string name="phone_error_invalid">يرجى إدخال رقم هاتف يمني صحيح (يبدأ بـ 7 ومكون من 9 أرقام)</string>
+    <string name="sms_permission_rationale">يتيح إذن الرسائل تفعيل البريميوم تلقائياً عند وصول رسالة التفعيل من المطور واستعادته بعد إعادة التثبيت</string>
+    <string name="story_prompt_label">اكتب فكرة أو برومبت القصة</string>
+    <string name="story_prompt_hint">مثال: رحالة شاب بمعطف أزرق يمشي فوق مدرجات جبلية وقت الغروب...</string>
+    <string name="create_video_cta">إنشاء الفيديو</string>
+    <string name="status_analyzing">جارٍ تحليل القصة...</string>
+    <string name="status_generating">جارٍ إنشاء الفيديو...</string>
+    <string name="status_stitching">جارٍ دمج المشاهد...</string>
+    <string name="status_preparing">جارٍ تجهيز التحميل...</string>
+    <string name="status_completed">الفيديو جاهز للمشاهدة والمشاركة</string>
+    <string name="about_app_title">عن التطبيق</string>
+</resources>

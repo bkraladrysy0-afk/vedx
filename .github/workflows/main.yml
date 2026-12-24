@@ -1,0 +1,102 @@
+name: Build Videx Android APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Generate GeneratedHashes.kt
+        shell: bash
+        env:
+          PREMIUM_CODES_RAW: ${{ secrets.PREMIUM_CODES_RAW }}
+        run: |
+          set -euo pipefail
+          TARGET_DIR="app/src/main/java/com/videx/app"
+          mkdir -p "$TARGET_DIR"
+
+          RAW_INPUT="${PREMIUM_CODES_RAW:-}"
+          if [ -z "$(printf '%s' "$RAW_INPUT" | tr -d '[:space:]')" ]; then
+            RAW_INPUT=$(cat <<'EOF'
+          VDX-9K4M-28QT
+          VDX-7R2P-91LZ
+          VDX-4N8W-63HV
+          VDX-5H9D-42BY
+          VDX-8C3J-75KP
+          VDX-2M6R-89SA
+          VDX-6T1V-34NW
+          VDX-3L9B-57XS
+          VDX-9D5Y-16HF
+          VDX-4G8Z-23CM
+          EOF
+            )
+          fi
+
+          HASHES_KT=""
+          while IFS= read -r line; do
+            CLEAN_CODE=$(printf '%s' "$line" | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]')
+            if [ -n "$CLEAN_CODE" ]; then
+              DIGEST=$(printf '%s' "$CLEAN_CODE" | sha256sum | awk '{print tolower($1)}')
+              HASHES_KT="${HASHES_KT}        \"${DIGEST}\",\n"
+            fi
+          done <<EOF
+          $RAW_INPUT
+          EOF
+
+          cat <<EOF > "$TARGET_DIR/GeneratedHashes.kt"
+          package com.videx.app
+
+          object GeneratedHashes {
+              val ALLOWED_SHA256: Set<String> = setOf(
+          $(printf '%b' "$HASHES_KT")    )
+          }
+          EOF
+
+      - name: Generate debug.keystore if missing
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: videx-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
